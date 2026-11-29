@@ -67,7 +67,7 @@ public static partial class Gettext
 	/// <summary>
 	/// Gets <paramref name="msgid" /> and <paramref name="msgidPlural" /> from the selected domain using <see cref="LocaleCategory.Messages" />.
 	/// </summary>
-	/// <remarks><c>{0}</c> should always be reserved for <paramref name="n" /> whenever possible.</remarks>
+	/// <remarks><c>{0}</c> should be reserved for <paramref name="n" />.</remarks>
 	/// <param name="msgid">The singular message ID.</param>
 	/// <param name="msgidPlural">The plural message ID.</param>
 	/// <param name="n">The count.</param>
@@ -77,7 +77,7 @@ public static partial class Gettext
 	/// <summary>
 	/// Gets <paramref name="msgid" /> and <paramref name="msgidPlural" /> from <paramref name="domainname"/> using <see cref="LocaleCategory.Messages" />.
 	/// </summary>
-	/// <remarks><c>{0}</c> should always be reserved for <paramref name="n" /> whenever possible.</remarks>
+	/// <remarks><c>{0}</c> should be reserved for <paramref name="n" />.</remarks>
 	/// <param name="domainname">The domain to get <paramref name="msgid" /> and <paramref name="msgidPlural" /> from</param>
 	/// <param name="msgid">The singular message ID.</param>
 	/// <param name="msgidPlural">The plural message ID.</param>
@@ -88,7 +88,7 @@ public static partial class Gettext
 	/// <summary>
 	/// Gets <paramref name="msgid" /> and <paramref name="msgidPlural" /> from <paramref name="domainname"/> using <paramref name="category"/>.
 	/// </summary>
-	/// <remarks><c>{0}</c> should always be reserved for <paramref name="n" /> whenever possible.</remarks>
+	/// <remarks><c>{0}</c> should be reserved for <paramref name="n" />.</remarks>
 	/// <param name="domainname">The domain to get <paramref name="msgid" /> and <paramref name="msgidPlural" /> from</param>
 	/// <param name="msgid">The singular message ID.</param>
 	/// <param name="msgidPlural">The plural message ID.</param>
