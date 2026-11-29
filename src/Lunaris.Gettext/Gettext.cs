@@ -45,7 +45,7 @@ public static partial class Gettext
 	/// </summary>
 	/// <param name="msgid">The message ID.</param>
 	public static string GetString(string msgid)
-		=> Marshal.PtrToStringUTF8(_gettext(msgid))!;
+		=> Marshal.PtrToStringUTF8(_gettext(Marshal.StringToCoTaskMemUTF8(msgid)))!;
 
 	/// <summary>
 	/// Gets <paramref name="msgid" /> from <paramref name="domain" /> using <see cref="LocaleCategory.Messages" />.
@@ -53,7 +53,7 @@ public static partial class Gettext
 	/// <param name="domain">The domain to get <paramref name="msgid" /> from.</param>
 	/// <param name="msgid">The message ID.</param>
 	public static string GetStringFromDomain(string domain, string msgid)
-		=> Marshal.PtrToStringUTF8(_dgettext(domain, msgid))!;
+		=> Marshal.PtrToStringUTF8(_dgettext(domain, Marshal.StringToCoTaskMemUTF8(msgid)))!;
 
 	/// <summary>
 	/// Gets <paramref name="msgid" /> from <paramref name="domain" /> using <paramref name="category" />.
@@ -62,7 +62,7 @@ public static partial class Gettext
 	/// <param name="msgid">The message ID.</param>
 	/// <param name="category">The <see cref="LocaleCategory"/> to use.</param>
 	public static string GetStringFromDomainWithCategory(string domain, string msgid, LocaleCategory category)
-		=> Marshal.PtrToStringUTF8(_dcgettext(domain, msgid, category))!;
+		=> Marshal.PtrToStringUTF8(_dcgettext(domain, Marshal.StringToCoTaskMemUTF8(msgid), category))!;
 
 	/// <summary>
 	/// Gets <paramref name="msgid" /> and <paramref name="msgidPlural" /> from the selected domain using <see cref="LocaleCategory.Messages" />.
@@ -72,7 +72,7 @@ public static partial class Gettext
 	/// <param name="msgidPlural">The plural message ID.</param>
 	/// <param name="n">The count.</param>
 	public static string GetPluralString(string msgid, string msgidPlural, int n)
-		=> Marshal.PtrToStringUTF8(_ngettext(msgid, msgidPlural, n))!;
+		=> Marshal.PtrToStringUTF8(_ngettext(Marshal.StringToCoTaskMemUTF8(msgid), Marshal.StringToCoTaskMemUTF8(msgidPlural), n))!;
 
 	/// <summary>
 	/// Gets <paramref name="msgid" /> and <paramref name="msgidPlural" /> from <paramref name="domainname"/> using <see cref="LocaleCategory.Messages" />.
@@ -83,7 +83,7 @@ public static partial class Gettext
 	/// <param name="msgidPlural">The plural message ID.</param>
 	/// <param name="n">The count.</param>
 	public static string GetPluralStringFromDomain(string domainname, string msgid, string msgidPlural, int n)
-		=> Marshal.PtrToStringUTF8(_dngettext(domainname, msgid, msgidPlural, n))!;
+		=> Marshal.PtrToStringUTF8(_dngettext(domainname, Marshal.StringToCoTaskMemUTF8(msgid), Marshal.StringToCoTaskMemUTF8(msgidPlural), n))!;
 
 	/// <summary>
 	/// Gets <paramref name="msgid" /> and <paramref name="msgidPlural" /> from <paramref name="domainname"/> using <paramref name="category"/>.
@@ -95,7 +95,7 @@ public static partial class Gettext
 	/// <param name="n">The count.</param>
 	/// <param name="category">The <see cref="LocaleCategory"/> to use.</param>
 	public static string GetPluralStringFromDomainWithCategory(string domainname, string msgid, string msgidPlural, int n, LocaleCategory category)
-		=> Marshal.PtrToStringUTF8(_dcngettext(domainname, msgid, msgidPlural, n, category))!;
+		=> Marshal.PtrToStringUTF8(_dcngettext(domainname, Marshal.StringToCoTaskMemUTF8(msgid), Marshal.StringToCoTaskMemUTF8(msgidPlural), n, category))!;
 
 	/// <summary>
 	/// Sets <paramref name="locale" /> for the specified <paramref name="category" />.

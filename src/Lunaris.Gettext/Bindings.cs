@@ -4,24 +4,25 @@ namespace Lunaris.Gettext;
 
 public static partial class Gettext
 {
+	// msgids need to be nint type to be codeset agonistic
 	#region Internal Classes
-	[LibraryImport("gettext", EntryPoint = "gettext", StringMarshalling = StringMarshalling.Utf8)]
-	private static partial nint _gettext(string msgid);
+	[LibraryImport("gettext", EntryPoint = "gettext")]
+	private static partial nint _gettext(nint msgid);
 
 	[LibraryImport("gettext", EntryPoint = "dgettext", StringMarshalling = StringMarshalling.Utf8)]
-	private static partial nint _dgettext(string domain, string msgid);
+	private static partial nint _dgettext(string domainname, nint msgid);
 
 	[LibraryImport("gettext", EntryPoint = "dcgettext", StringMarshalling = StringMarshalling.Utf8)]
-	private static partial nint _dcgettext(string domain, string msgid, LocaleCategory category);
+	private static partial nint _dcgettext(string domainname, nint msgid, LocaleCategory category);
 
-	[LibraryImport("gettext", EntryPoint = "ngettext", StringMarshalling = StringMarshalling.Utf8)]
-	private static partial nint _ngettext(string msgid, string msgidPlural, int n);
+	[LibraryImport("gettext", EntryPoint = "ngettext")]
+	private static partial nint _ngettext(nint msgid, nint msgidPlural, int n);
 
 	[LibraryImport("gettext", EntryPoint = "dngettext", StringMarshalling = StringMarshalling.Utf8)]
-	private static partial nint _dngettext(string domainname, string msgid, string msgidPlural, int n);
+	private static partial nint _dngettext(string domainname, nint msgid, nint msgidPlural, int n);
 
 	[LibraryImport("gettext", EntryPoint = "dcngettext", StringMarshalling = StringMarshalling.Utf8)]
-	private static partial nint _dcngettext(string domainname, string msgid, string msgidPlural, int n, LocaleCategory category);
+	private static partial nint _dcngettext(string domainname, nint msgid, nint msgidPlural, int n, LocaleCategory category);
 
 	[LibraryImport("libc", EntryPoint = "setlocale", StringMarshalling = StringMarshalling.Utf8)]
 	private static partial nint _setlocale(LocaleCategory category, string? locale);
