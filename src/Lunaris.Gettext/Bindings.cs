@@ -25,7 +25,7 @@ public static partial class Gettext
 	private static partial nint _dcngettext(string domainname, nint msgid, nint msgidPlural, int n, LocaleCategory category);
 
 	[LibraryImport("libc", EntryPoint = "setlocale", StringMarshalling = StringMarshalling.Utf8)]
-	private static partial nint _setlocale(LocaleCategory category, string? locale);
+	private static partial nint _setlocale(LocaleCategory category, string locale);
 	#endregion
 
 	#region Public Classes
