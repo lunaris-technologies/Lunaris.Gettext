@@ -33,21 +33,19 @@ Currently, these platforms are actively tested against the library:
 ```cs
 global using static Lunaris.Gettext;
 
+SetLocale(LocaleCategory.All, "eo");
 BindTextDomain("ExampleApp", "/usr/share/locale");
 TextDomain("ExampleApp");
 BindTextDomainCodeset("ExampleApp", "UTF-8");
 
 Console.WriteLine(GetString("Hello, world!"));
-                // -> Saluton, mondo!
+//                        -> Saluton, mondo!
 
 // Plural forms
 Console.WriteLine(
   string.Format(
-    GetPluralString(
-      "I have {0} apple.",  // Singular form
-      "I have {0} apples.", // Plural form
-      2                     // Count
-    ),
+    //              ▼ Singular form      ▼ Plural form         ▼ Count
+    GetPluralString("I have {0} apple.", "I have {0} apples.", 2),
     2
   )
 ); // -> Mi havas 2 pomoj
