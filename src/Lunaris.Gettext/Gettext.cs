@@ -52,14 +52,14 @@ public enum LocaleCategory
 #if WINDOWS
 	/// <summary>Category for the user interface.</summary>
 	/// <remarks>Not supported in Windows. This uses <see cref="All" /> instead for compatibility.</remarks>
-	Messages = 0,
+	Messages = All,
 #elif MACOS
 	/// <summary>Category for the user interface.</summary>
-	/// <remarks>Not supported in Windows. Use <see cref="All" /> instead.</remarks>
+	/// <remarks>Not supported in Windows.</remarks>
 	Messages = 6,
 #elif LINUX
 	/// <summary>Category for the user interface.</summary>
-	/// <remarks>Not supported in Windows. Use <see cref="All" /> instead.</remarks>
+	/// <remarks>Not supported in Windows.</remarks>
 	Messages = 5,
 #endif
 
