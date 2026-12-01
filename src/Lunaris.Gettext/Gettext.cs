@@ -9,21 +9,67 @@ namespace Lunaris.Gettext;
 /// <seealso cref="Gettext.SetLocale(LocaleCategory, string)" />
 public enum LocaleCategory
 {
+#if WINDOWS || MACOS
 	/// <summary>Category for character classification and case-conversion rules</summary>
-	CType,
+	CType = 2,
+#elif LINUX
+	/// <summary>Category for character classification and case-conversion rules</summary>
+	CType = 0,
+#endif
+
+#if WINDOWS || MACOS
 	/// <summary>Category for general numeric rules that don't apply to <see cref="Monetary" />.</summary>
-	Numeric,
+	Numeric = 4,
+#elif LINUX
+	/// <summary>Category for general numeric rules that don't apply to <see cref="Monetary" />.</summary>
+	Numeric = 1,
+#endif
+
+#if WINDOWS || MACOS
 	/// <summary>Category for dates and times.</summary>
-	Time,
+	Time = 5,
+#elif LINUX
+	/// <summary>Category for dates and times.</summary>
+	Time = 2,
+#endif
+
+#if WINDOWS || MACOS
 	/// <summary>Category for string sorting and character-collation order.</summary>
-	Collate,
+	Collate = 1,
+#elif LINUX
+	/// <summary>Category for string sorting and character-collation order.</summary>
+	Collate = 3,
+#endif
+
+#if WINDOWS || MACOS
 	/// <summary>Category for currency formatting conventions.</summary>
-	Monetary,
+	Monetary = 3,
+#elif LINUX
+	/// <summary>Category for currency formatting conventions.</summary>
+	Monetary = 4,
+#endif
+
+#if WINDOWS
+	/// <summary>Category for the user interface.</summary>
+	/// <remarks>Not supported in Windows. This uses <see cref="All" /> instead for compatibility.</remarks>
+	Messages = 0,
+#elif MACOS
 	/// <summary>Category for the user interface.</summary>
 	/// <remarks>Not supported in Windows. Use <see cref="All" /> instead.</remarks>
-	Messages,
+	Messages = 6,
+#elif LINUX
+	/// <summary>Category for the user interface.</summary>
+	/// <remarks>Not supported in Windows. Use <see cref="All" /> instead.</remarks>
+	Messages = 5,
+#endif
+
+#if WINDOWS || MACOS
 	/// <summary>All categories.</summary>
-	All
+	All = 0
+#elif LINUX
+	/// <summary>All categories.</summary>
+	All = 6
+#endif
 }
 
 /// <summary>
