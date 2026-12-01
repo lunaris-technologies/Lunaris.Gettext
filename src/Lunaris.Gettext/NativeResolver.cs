@@ -32,7 +32,7 @@ internal static class NativeResolver
 			return true switch
 			{
 				_ when OperatingSystem.IsWindows() => ["libintl-9.dll", "libintl-8.dll", "libintl.dll"],
-				_ when OperatingSystem.IsLinux() || OperatingSystem.IsFreeBSD() => ["libc.so.6", "libintl.so", "libgnuintl.so"],
+				_ when OperatingSystem.IsLinux() => ["libc.so.6", "libintl.so", "libgnuintl.so"],
 				_ when OperatingSystem.IsMacOS() => ["libintl.dylib"],
 				_ => []
 			};
@@ -53,7 +53,6 @@ internal static class NativeResolver
 					)}.so.1",
 					"libc.so.6"
 				],
-				_ when OperatingSystem.IsFreeBSD() => ["libc.so.7"],
 				_ when OperatingSystem.IsMacOS() => ["libSystem.dylib"],
 				_ => []
 			};
