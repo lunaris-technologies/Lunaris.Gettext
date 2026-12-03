@@ -153,10 +153,17 @@ public static partial class Gettext
 	/// <paramref name="locale" /> is not valid
 	/// </exception>
 	/// <param name="category">The locale category.</param>
-	/// <param name="locale">The locale in the POSIX locale identifier format. Leaving this parameter blank derives the locale from the environment.</param>
+	/// <param name="locale">
+	/// The locale in the POSIX locale identifier format.
+	/// Leaving this parameter blank derives the locale from the environment.
+	/// Setting this parameter as <c>null</c> returns the current locale for <paramref name="category" />.
+	/// </param>
 	/// <seealso cref="LocaleCategory" />
-	public static string SetLocale(LocaleCategory category, string locale)
+	public static string SetLocale(LocaleCategory category, string? locale)
 	{
+		if (locale is null)
+			return Marshal.PtrToStringUTF8(_setlocale(category, null))!;
+
 		// windows is truly a snowflake operating system, because while
 		// everyone and everything uses posix/unix conventions, they
 		// have to roll their own everything, so we have this compat now.

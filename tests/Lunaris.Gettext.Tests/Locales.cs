@@ -9,4 +9,13 @@ public class Locales
 
 		Assert.Equal("C", result);
 	}
+
+	[Fact]
+	public void ReturnLocale()
+	{
+		Gettext.SetLocale(LocaleCategory.All, "C");
+		var result = Gettext.SetLocale(LocaleCategory.All, null);
+
+		Assert.Equal("C", result);
+	}
 }
