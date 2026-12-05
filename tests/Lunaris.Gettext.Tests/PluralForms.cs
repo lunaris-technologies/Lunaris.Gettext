@@ -51,7 +51,7 @@ public class PluralForms
 	[Fact]
 	public void SingularTranslated()
 	{
-		Gettext.SetLocale(LocaleCategory.All, "eo");
+		Gettext.SetLocale(LocaleCategory.Messages, "eo");
 		Gettext.BindTextDomain("Lunaris.Gettext.Tests", $"{AppContext.BaseDirectory}locale");
 		Gettext.TextDomain("Lunaris.Gettext.Tests");
 		Gettext.BindTextDomainCodeset("Lunaris.Gettext.Tests", "UTF-8");
@@ -64,7 +64,7 @@ public class PluralForms
 	[Fact]
 	public void SingularTranslationConcatenated()
 	{
-		Gettext.SetLocale(LocaleCategory.All, "eo");
+		Gettext.SetLocale(LocaleCategory.Messages, "eo");
 		Gettext.BindTextDomain("Lunaris.Gettext.Tests", $"{AppContext.BaseDirectory}locale");
 		Gettext.TextDomain("Lunaris.Gettext.Tests");
 		Gettext.BindTextDomainCodeset("Lunaris.Gettext.Tests", "UTF-8");
@@ -84,7 +84,7 @@ public class PluralForms
 	[Fact]
 	public void PluralTranslated()
 	{
-		Gettext.SetLocale(LocaleCategory.All, "eo");
+		Gettext.SetLocale(LocaleCategory.Messages, "eo");
 		Gettext.BindTextDomain("Lunaris.Gettext.Tests", $"{AppContext.BaseDirectory}locale");
 		Gettext.TextDomain("Lunaris.Gettext.Tests");
 		Gettext.BindTextDomainCodeset("Lunaris.Gettext.Tests", "UTF-8");
@@ -104,7 +104,7 @@ public class PluralForms
 	[Fact]
 	public void PluralTranslationConcatenated()
 	{
-		Gettext.SetLocale(LocaleCategory.All, "eo");
+		Gettext.SetLocale(LocaleCategory.Messages, "eo");
 		Gettext.BindTextDomain("Lunaris.Gettext.Tests", $"{AppContext.BaseDirectory}locale");
 		Gettext.TextDomain("Lunaris.Gettext.Tests");
 		Gettext.BindTextDomainCodeset("Lunaris.Gettext.Tests", "UTF-8");
