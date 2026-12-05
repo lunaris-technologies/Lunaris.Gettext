@@ -144,6 +144,29 @@ public static partial class Gettext
 		=> Marshal.PtrToStringUTF8(_dcngettext(domainname, Marshal.StringToCoTaskMemUTF8(msgid), Marshal.StringToCoTaskMemUTF8(msgidPlural), n, category))!;
 
 	/// <summary>
+	/// Gets or sets the active message domain.
+	/// </summary>
+	/// <param name="domainname">The message domain.</param>
+	public static string TextDomain(string? domainname)
+		=> Marshal.PtrToStringUTF8(_textdomain(domainname))!;
+
+	/// <summary>
+	/// Associates <paramref name="domainname" /> with <paramref name="dirname" />.
+	/// </summary>
+	/// <param name="domainname">The message domain.</param>
+	/// <param name="dirname">The directory of stored locales. This should be <c>/usr/share/locale</c>, or the target platform's equivalent.</param>
+	public static string BindTextDomain(string domainname, string? dirname)
+		=> Marshal.PtrToStringUTF8(_bindtextdomain(domainname, dirname))!;
+
+	/// <summary>
+	/// Binds <paramref name="codeset" /> with <paramref name="domainname" />.
+	/// </summary>
+	/// <param name="domainname">The message domain.</param>
+	/// <param name="codeset">The codeset. In most cases, this should be <c>UTF-8</c>.</param>
+	public static string BindTextDomainCodeset(string domainname, string? codeset)
+		=> Marshal.PtrToStringUTF8(_bind_textdomain_codeset(domainname, codeset))!;
+
+	/// <summary>
 	/// Sets <paramref name="locale" /> for the specified <paramref name="category" />.
 	/// </summary>
 	/// <remarks>
@@ -164,9 +187,8 @@ public static partial class Gettext
 		if (locale is null)
 			return Marshal.PtrToStringUTF8(_setlocale(category, null))!;
 
-		// windows is truly a snowflake operating system, because while
-		// everyone and everything uses posix/unix conventions, they
-		// have to roll their own everything, so we have this compat now.
+		// BUG: this actually does nothing to change the locale under windows
+		//      see <https://codeberg.org/lunaris-technologies/Lunaris.Gettext/issues/10>
 		if (OperatingSystem.IsWindows())
 		{
 			// do not compat locale if provided locale passes as IETF BCP 47

@@ -4,8 +4,7 @@ namespace Lunaris.Gettext;
 
 public static partial class Gettext
 {
-	// msgids need to be nint type to be codeset agonistic
-	#region Internal Classes
+	// NOTE: msgids need to be nint type to be codeset agonistic
 	[LibraryImport("gettext", EntryPoint = "gettext")]
 	private static partial nint _gettext(nint msgid);
 
@@ -24,32 +23,15 @@ public static partial class Gettext
 	[LibraryImport("gettext", EntryPoint = "dcngettext", StringMarshalling = StringMarshalling.Utf8)]
 	private static partial nint _dcngettext(string domainname, nint msgid, nint msgidPlural, int n, LocaleCategory category);
 
+	[LibraryImport("gettext", EntryPoint = "textdomain", StringMarshalling = StringMarshalling.Utf8)]
+	private static partial nint _textdomain(string? domainname);
+
+	[LibraryImport("gettext", EntryPoint = "bindtextdomain", StringMarshalling = StringMarshalling.Utf8)]
+	private static partial nint _bindtextdomain(string domainname, string? dirname);
+
+	[LibraryImport("gettext", EntryPoint = "bind_textdomain_codeset", StringMarshalling = StringMarshalling.Utf8)]
+	private static partial nint _bind_textdomain_codeset(string domainname, string? codeset);
+
 	[LibraryImport("libc", EntryPoint = "setlocale", StringMarshalling = StringMarshalling.Utf8)]
 	private static partial nint _setlocale(LocaleCategory category, string? locale);
-	#endregion
-
-	#region Public Classes
-	/// <summary>
-	/// Gets or sets the active message domain.
-	/// </summary>
-	/// <param name="domainname">The message domain.</param>
-	[LibraryImport("gettext", EntryPoint = "textdomain", StringMarshalling = StringMarshalling.Utf8)]
-	public static partial nint TextDomain(string? domainname);
-
-	/// <summary>
-	/// Associates <paramref name="domainname" /> with <paramref name="dirname" />.
-	/// </summary>
-	/// <param name="domainname">The message domain.</param>
-	/// <param name="dirname">The directory of stored locales. This should be <c>/usr/share/locale</c>, or the target platform's equivalent.</param>
-	[LibraryImport("gettext", EntryPoint = "bindtextdomain", StringMarshalling = StringMarshalling.Utf8)]
-	public static partial nint BindTextDomain(string domainname, string? dirname);
-
-	/// <summary>
-	/// Binds <paramref name="codeset" /> with <paramref name="domainname" />.
-	/// </summary>
-	/// <param name="domainname">The message domain.</param>
-	/// <param name="codeset">The codeset. In most cases, this should be <c>UTF-8</c>.</param>
-	[LibraryImport("gettext", EntryPoint = "bind_textdomain_codeset", StringMarshalling = StringMarshalling.Utf8)]
-	public static partial nint BindTextDomainCodeset(string domainname, string? codeset);
-	#endregion
 }
