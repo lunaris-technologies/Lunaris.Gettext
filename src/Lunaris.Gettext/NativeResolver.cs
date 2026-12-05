@@ -6,21 +6,15 @@ namespace Lunaris.Gettext;
 internal static class NativeResolver
 {
 	internal static void Initialize()
-	{
-		NativeLibrary.SetDllImportResolver(typeof(Gettext).Assembly, ResolveNativeLibrary);
-	}
+		=> NativeLibrary.SetDllImportResolver(typeof(Gettext).Assembly, ResolveNativeLibrary);
 
-	private static IntPtr ResolveNativeLibrary(string libraryName, Assembly assembly, DllImportSearchPath? searchPath)
+	private static nint ResolveNativeLibrary(string libraryName, Assembly assembly, DllImportSearchPath? searchPath)
 	{
 		string[] fallbacks = GetPlatformFallbacks(libraryName);
 
 		foreach (var candidate in fallbacks)
-		{
 			if (NativeLibrary.TryLoad(candidate, assembly, searchPath, out IntPtr handle))
-			{
 				return handle;
-			}
-		}
 
 		throw new DllNotFoundException($"{libraryName} is not installed on the system");
 	}
@@ -28,7 +22,6 @@ internal static class NativeResolver
 	private static string[] GetPlatformFallbacks(string libraryName)
 	{
 		if (libraryName == "gettext")
-		{
 			return true switch
 			{
 				_ when OperatingSystem.IsWindows() => ["libintl-9.dll", "libintl-8.dll", "libintl.dll"],
@@ -36,10 +29,8 @@ internal static class NativeResolver
 				_ when OperatingSystem.IsMacOS() => ["libintl.dylib"],
 				_ => []
 			};
-		}
 
 		if (libraryName == "libc")
-		{
 			return true switch
 			{
 				_ when OperatingSystem.IsWindows() => ["ucrtbase.dll"],
@@ -47,7 +38,6 @@ internal static class NativeResolver
 				_ when OperatingSystem.IsMacOS() => ["libSystem.dylib"],
 				_ => []
 			};
-		}
 
 		return [];
 	}
