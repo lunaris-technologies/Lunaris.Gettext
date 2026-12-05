@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Lunaris.Gettext;
 
+// NOTE: msgids need to be nint type to be codeset agonistic
 public static partial class Gettext
 {
-	// NOTE: msgids need to be nint type to be codeset agonistic
 	[LibraryImport("gettext", EntryPoint = "gettext")]
 	private static partial nint _gettext(nint msgid);
 
@@ -15,13 +15,13 @@ public static partial class Gettext
 	private static partial nint _dcgettext(string domainname, nint msgid, LocaleCategory category);
 
 	[LibraryImport("gettext", EntryPoint = "ngettext")]
-	private static partial nint _ngettext(nint msgid, nint msgidPlural, int n);
+	private static partial nint _ngettext(nint msgid, nint msgidPlural, CULong n);
 
 	[LibraryImport("gettext", EntryPoint = "dngettext", StringMarshalling = StringMarshalling.Utf8)]
-	private static partial nint _dngettext(string domainname, nint msgid, nint msgidPlural, int n);
+	private static partial nint _dngettext(string domainname, nint msgid, nint msgidPlural, CULong n);
 
 	[LibraryImport("gettext", EntryPoint = "dcngettext", StringMarshalling = StringMarshalling.Utf8)]
-	private static partial nint _dcngettext(string domainname, nint msgid, nint msgidPlural, int n, LocaleCategory category);
+	private static partial nint _dcngettext(string domainname, nint msgid, nint msgidPlural, CULong n, LocaleCategory category);
 
 	[LibraryImport("gettext", EntryPoint = "textdomain", StringMarshalling = StringMarshalling.Utf8)]
 	private static partial nint _textdomain(string? domainname);
