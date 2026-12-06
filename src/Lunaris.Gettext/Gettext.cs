@@ -154,7 +154,7 @@ public static partial class Gettext
 	/// Associates <paramref name="domainname" /> with <paramref name="dirname" />.
 	/// </summary>
 	/// <param name="domainname">The message domain.</param>
-	/// <param name="dirname">The directory of stored locales. This should be <c>/usr/share/locale</c>, or the target platform's equivalent.</param>
+	/// <param name="dirname">The directory of stored locales. In most cases, this should be <c>/usr/share/locale</c>, or the target platform's equivalent.</param>
 	public static string BindTextDomain(string domainname, string? dirname)
 		=> Marshal.PtrToStringUTF8(_bindtextdomain(domainname, dirname))!;
 
