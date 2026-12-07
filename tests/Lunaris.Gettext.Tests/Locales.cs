@@ -13,8 +13,8 @@ public class Locales
 	[Fact]
 	public void ReturnLocale()
 	{
-		Gettext.SetLocale(LocaleCategory.All, "C");
-		var result = Gettext.SetLocale(LocaleCategory.All, null);
+		Gettext.SetLocale(LocaleCategory.Messages, "C");
+		var result = Gettext.SetLocale(LocaleCategory.Messages, null);
 
 		Assert.Equal("C", result);
 	}

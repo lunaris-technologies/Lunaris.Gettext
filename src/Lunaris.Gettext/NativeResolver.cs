@@ -33,12 +33,12 @@ internal static class NativeResolver
 		if (libraryName == "libc")
 			return true switch
 			{
-				_ when OperatingSystem.IsWindows() => ["ucrtbase.dll"],
+				_ when OperatingSystem.IsWindows() => ["msvcrt.dll"],
 				_ when OperatingSystem.IsLinux() => ["libc.so.6"],
 				_ when OperatingSystem.IsMacOS() => ["libSystem.dylib"],
 				_ => []
 			};
 
-		return [];
+		return [libraryName];
 	}
 }

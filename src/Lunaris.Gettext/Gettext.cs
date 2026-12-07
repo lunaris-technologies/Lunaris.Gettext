@@ -51,15 +51,12 @@ public enum LocaleCategory
 
 #if WINDOWS
 	/// <summary>Category for the user interface.</summary>
-	/// <remarks>Not supported in Windows. This uses <see cref="All" /> instead for compatibility.</remarks>
-	Messages = All,
+	Messages = -1, // LC_MESSAGES is not supported natively in Windows, use a dummy value instead
 #elif MACOS
 	/// <summary>Category for the user interface.</summary>
-	/// <remarks>Not supported in Windows.</remarks>
 	Messages = 6,
 #elif LINUX
 	/// <summary>Category for the user interface.</summary>
-	/// <remarks>Not supported in Windows.</remarks>
 	Messages = 5,
 #endif
 
@@ -182,42 +179,48 @@ public static partial class Gettext
 	/// Setting this parameter as <c>null</c> returns the current locale for <paramref name="category" />.
 	/// </param>
 	/// <seealso cref="LocaleCategory" />
-	public static string SetLocale(LocaleCategory category, string? locale)
+	public static string? SetLocale(LocaleCategory category, string? locale)
 	{
 		if (locale is null)
-			return Marshal.PtrToStringUTF8(_setlocale(category, null))!;
-
-		// BUG: this actually does nothing to change the locale under windows
-		//      see <https://codeberg.org/lunaris-technologies/Lunaris.Gettext/issues/10>
-		if (OperatingSystem.IsWindows())
 		{
-			// do not compat locale if provided locale passes as IETF BCP 47
-			// standard
-			if (locale.Contains('-') || locale.StartsWith("."))
-				return Marshal.PtrToStringUTF8(_setlocale(category, locale))!;
+			if (OperatingSystem.IsWindows())
+				return Marshal.PtrToStringUTF8(_getenv($"LC_{Enum.GetName(category)!.ToUpperInvariant()}"));
 
-			// set locale to a generic locale if "C" or "POSIX" is passed
-			if (locale == "C" || locale == "POSIX")
-				return Marshal.PtrToStringUTF8(_setlocale(category, "C"))!;
-
-			// underscores must be replaced with hyphens and extra locale
-			// identifiers should be stripped because of the IETF BCP 47
-			// standard
-			string formattedLocale = locale.Replace('_', '-').Split('.')[0].Split('@')[0];
-
-			try
-			{
-				return Marshal.PtrToStringUTF8(_setlocale(category, formattedLocale))!
-					   ?? throw new CultureNotFoundException($"\"{locale}\" is not a valid locale");
-			}
-			catch (CultureNotFoundException)
-			{
-				// reduce locale to bare language identifier
-				return Marshal.PtrToStringUTF8(_setlocale(category, formattedLocale.Split('-')[0]))!
-					   ?? throw new CultureNotFoundException($"\"{locale}\" is not a valid locale");
-			}
+			// for Linux and macOS
+			return Marshal.PtrToStringUTF8(_setlocale(category, null))!;
 		}
 
+		if (category == LocaleCategory.All && locale == "")
+		{
+			if (OperatingSystem.IsWindows())
+				foreach (LocaleCategory listedCategory in Enum.GetValues<LocaleCategory>())
+				{
+					_putenv_s($"LC_{Enum.GetName(listedCategory)!.ToUpperInvariant()}", "");
+					return locale;
+				}
+
+			return Marshal.PtrToStringUTF8(_setlocale(LocaleCategory.All, ""))
+			       ?? throw new CultureNotFoundException($"\"{locale}\" is not a valid locale");
+		}
+
+		if (OperatingSystem.IsWindows())
+		{
+			// use C locale if the locale is C or POSIX (Windows only supports C locale, but POSIX works the exact same as C)
+			if (locale == "C" || locale == "POSIX")
+			{
+				_putenv_s($"LC_{Enum.GetName(category)!.ToUpperInvariant()}", "C");
+				return locale;
+			}
+
+			// we cant use setlocale to validate the locale, so we use this Windows API function instead
+			if (!_IsValidLocaleName(locale))
+				throw new CultureNotFoundException($"\"{locale}\" is not a valid locale");
+
+			_putenv_s($"LC_{Enum.GetName(category)!.ToUpperInvariant()}", locale);
+			return locale;
+		}
+
+		// for Linux and macOS
 		return Marshal.PtrToStringUTF8(_setlocale(category, locale))
 			   ?? throw new CultureNotFoundException($"\"{locale}\" is not a valid locale");
 	}
