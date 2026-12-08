@@ -9,7 +9,10 @@ namespace Lunaris.Gettext;
 /// <seealso cref="Gettext.SetLocale(LocaleCategory, string)" />
 public enum LocaleCategory
 {
-#if WINDOWS || MACOS
+#if WINDOWS
+	/// <summary>Category for character classification and case-conversion rules</summary>
+	CType = -1,
+#elif MACOS
 	/// <summary>Category for character classification and case-conversion rules</summary>
 	CType = 2,
 #elif LINUX
@@ -17,7 +20,10 @@ public enum LocaleCategory
 	CType = 0,
 #endif
 
-#if WINDOWS || MACOS
+#if WINDOWS
+	/// <summary>Category for general numeric rules that don't apply to <see cref="Monetary" />.</summary>
+	Numeric = -1,
+#elif MACOS
 	/// <summary>Category for general numeric rules that don't apply to <see cref="Monetary" />.</summary>
 	Numeric = 4,
 #elif LINUX
@@ -25,7 +31,10 @@ public enum LocaleCategory
 	Numeric = 1,
 #endif
 
-#if WINDOWS || MACOS
+#if WINDOWS
+	/// <summary>Category for dates and times.</summary>
+	Time = -1,
+#elif MACOS
 	/// <summary>Category for dates and times.</summary>
 	Time = 5,
 #elif LINUX
@@ -33,7 +42,10 @@ public enum LocaleCategory
 	Time = 2,
 #endif
 
-#if WINDOWS || MACOS
+#if WINDOWS
+	/// <summary>Category for string sorting and character-collation order.</summary>
+	Collate = -1,
+#elif MACOS
 	/// <summary>Category for string sorting and character-collation order.</summary>
 	Collate = 1,
 #elif LINUX
@@ -41,7 +53,10 @@ public enum LocaleCategory
 	Collate = 3,
 #endif
 
-#if WINDOWS || MACOS
+#if WINDOWS
+	/// <summary>Category for currency formatting conventions.</summary>
+	Monetary = -1,
+#elif MACOS
 	/// <summary>Category for currency formatting conventions.</summary>
 	Monetary = 3,
 #elif LINUX
@@ -51,7 +66,7 @@ public enum LocaleCategory
 
 #if WINDOWS
 	/// <summary>Category for the user interface.</summary>
-	Messages = -1, // LC_MESSAGES is not supported natively in Windows, use a dummy value instead
+	Messages = -1,
 #elif MACOS
 	/// <summary>Category for the user interface.</summary>
 	Messages = 6,
@@ -60,7 +75,10 @@ public enum LocaleCategory
 	Messages = 5,
 #endif
 
-#if WINDOWS || MACOS
+#if WINDOWS
+	/// <summary>All categories.</summary>
+	All = -1
+#elif MACOS
 	/// <summary>All categories.</summary>
 	All = 0
 #elif LINUX
@@ -183,6 +201,7 @@ public static partial class Gettext
 	{
 		if (locale is null)
 		{
+			// for Windows
 			if (OperatingSystem.IsWindows())
 				return Marshal.PtrToStringUTF8(_getenv($"LC_{Enum.GetName(category)!.ToUpperInvariant()}"));
 
@@ -192,6 +211,7 @@ public static partial class Gettext
 
 		if (category == LocaleCategory.All && locale == "")
 		{
+			// for Windows
 			if (OperatingSystem.IsWindows())
 				foreach (LocaleCategory listedCategory in Enum.GetValues<LocaleCategory>())
 				{
@@ -199,10 +219,12 @@ public static partial class Gettext
 					return locale;
 				}
 
+			// for Linux and macOS
 			return Marshal.PtrToStringUTF8(_setlocale(LocaleCategory.All, ""))
 			       ?? throw new CultureNotFoundException($"\"{locale}\" is not a valid locale");
 		}
 
+		// for Windows
 		if (OperatingSystem.IsWindows())
 		{
 			// use C locale if the locale is C or POSIX (Windows only supports C locale, but POSIX works the exact same as C)
