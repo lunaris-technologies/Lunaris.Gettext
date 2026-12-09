@@ -8,15 +8,16 @@
 A C# library that directly interfaces with the native gettext library.
 
 The syntax is meant to be near-exact with how you would utilize gettext via C,
-including shorthands, with the exception of certain function design changes for
-standard C# conventions.
+including shorthands, except for certain function design changes for standard C#
+conventions.
 
 ## Dependencies
 
 gettext is the only **runtime dependency**. If you are on Linux, it comes
-pre-installed. On macOS, it can be installed via Homebrew, and there are
-packages available for gettext on winget. Git Bash being installed is enough, as
-it also pulls in gettext as a runtime dependency.
+pre-installed on nearly all distributions. On macOS, it can be installed
+[via Homebrew](https://formulae.brew.sh/formula/gettext#default). On Windows,
+[gettext-iconv](https://mlocati.github.io/articles/gettext-iconv-windows.html)
+can be installed for gettext.
 
 ## Testing Targets
 
