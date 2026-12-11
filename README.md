@@ -67,3 +67,7 @@ xgettext \
 	--keyword=__N:1,2 \
 	Program.cs
 ```
+
+---
+
+![Designed by humans, not by AI](./assets/developed-by-humans.svg)
