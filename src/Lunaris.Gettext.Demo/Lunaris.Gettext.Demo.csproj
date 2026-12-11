@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Lunaris.Gettext\Lunaris.Gettext.csproj" />
+    </ItemGroup>
+
+  <Target Name="CompilePo" BeforeTargets="CoreCompile">
+    <Exec Command="msgfmt -o Lunaris.Gettext.Tests.mo Lunaris.Gettext.Tests.po" WorkingDirectory="$(ProjectDir)" />
+    <Move SourceFiles="Lunaris.Gettext.Tests.mo" DestinationFolder="$(OutputPath)\locale\eo\LC_MESSAGES" />
+  </Target>
+
+</Project>
