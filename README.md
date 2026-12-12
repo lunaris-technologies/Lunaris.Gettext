@@ -26,6 +26,8 @@ Currently, these platforms are actively tested against the library:
 - Linux
   - glibc (Fedora Linux)
   - musl (Alpine Linux)
+- macOS
+  - macOS 15 Sequoia (Intel)
 - Windows
   - Windows 11 IoT Enterprise LTSC
 
