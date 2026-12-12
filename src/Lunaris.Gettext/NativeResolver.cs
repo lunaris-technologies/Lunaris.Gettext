@@ -24,7 +24,7 @@ internal static class NativeResolver
 		if (libraryName == "gettext")
 			return true switch
 			{
-				_ when OperatingSystem.IsWindows() => ["libintl-9.dll", "libintl-8.dll", "libintl.dll"],
+				_ when OperatingSystem.IsWindows() => ["libintl-8.dll", "libintl.dll"],
 				_ when OperatingSystem.IsLinux() => ["libc.so.6", "libintl.so", "libgnuintl.so"],
 				_ when OperatingSystem.IsMacOS() => ["libintl.dylib"],
 				_ => []
