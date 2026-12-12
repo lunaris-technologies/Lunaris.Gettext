@@ -72,4 +72,4 @@ xgettext \
 
 ---
 
-![Designed by humans, not by AI](./assets/developed-by-humans.svg)
+![Designed by humans, not by AI](https://codeberg.org/lunaris-technologies/Lunaris.Gettext/raw/branch/main/assets/developed-by-humans.svg)
