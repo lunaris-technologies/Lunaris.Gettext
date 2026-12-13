@@ -21,26 +21,26 @@ public class SingularForms
 	[Fact]
 	public void Translated()
 	{
-		Gettext.SetLocale(LocaleCategory.Messages, "eo");
+		Gettext.SetLocale(LocaleCategory.Messages, "fr_FR");
 		Gettext.BindTextDomain("Lunaris.Gettext.Tests", $"{AppContext.BaseDirectory}locale");
 		Gettext.TextDomain("Lunaris.Gettext.Tests");
 		Gettext.BindTextDomainCodeset("Lunaris.Gettext.Tests", "UTF-8");
 
 		var result = Gettext.GetString("I have an apple.");
 
-		Assert.Equal("Mi havas pomon.", result);
+		Assert.Equal("J'ai une pomme.", result);
 	}
 
 	[Fact]
 	public void TranslationConcatenated()
 	{
-		Gettext.SetLocale(LocaleCategory.Messages, "eo");
+		Gettext.SetLocale(LocaleCategory.Messages, "fr_FR");
 		Gettext.BindTextDomain("Lunaris.Gettext.Tests", $"{AppContext.BaseDirectory}locale");
 		Gettext.TextDomain("Lunaris.Gettext.Tests");
 		Gettext.BindTextDomainCodeset("Lunaris.Gettext.Tests", "UTF-8");
 
-		var result = string.Format(Gettext.GetString("My name is {0}."), "Johano");
+		var result = string.Format(Gettext.GetString("My name is {0}."), "John");
 
-		Assert.Equal("Mia nomo estas Johano.", result);
+		Assert.Equal("Je m'appelle John.", result);
 	}
 }

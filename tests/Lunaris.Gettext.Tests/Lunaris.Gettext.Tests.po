@@ -1,26 +1,26 @@
 msgid ""
 msgstr ""
-"Language: eo\n"
+"Language: fr_FR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
 
 msgid "I have an apple."
-msgstr "Mi havas pomon."
+msgstr "J'ai une pomme."
 
 #, csharp-format
 msgid "My name is {0}."
-msgstr "Mia nomo estas {0}."
+msgstr "Je m'appelle {0}."
 
 #, csharp-format
 msgid "I have {0} apple."
 msgid_plural "I have {0} apples."
-msgstr[0] "Mi havas {0} pomon."
-msgstr[1] "Mi havas {0} pomojn."
+msgstr[0] "J'ai {0} pomme."
+msgstr[1] "J'ai {0} pommes."
 
 #, csharp-format
 msgid "My name is {1} and I have {0} apple."
 msgid_plural "My name is {1} and I have {0} apples."
-msgstr[0] "Mia nomo estas {1} kaj mi havas {0} pomon."
-msgstr[1] "Mia nomo estas {1} kaj mi havas {0} pomojn."
+msgstr[0] "Je m'appelle {1} et j'ai {0} pomme."
+msgstr[1] "Je m'appelle {1} et j'ai {0} pommes."

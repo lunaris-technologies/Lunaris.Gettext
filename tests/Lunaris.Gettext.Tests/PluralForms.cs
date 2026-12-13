@@ -51,20 +51,20 @@ public class PluralForms
 	[Fact]
 	public void SingularTranslated()
 	{
-		Gettext.SetLocale(LocaleCategory.Messages, "eo");
+		Gettext.SetLocale(LocaleCategory.Messages, "fr_FR");
 		Gettext.BindTextDomain("Lunaris.Gettext.Tests", $"{AppContext.BaseDirectory}locale");
 		Gettext.TextDomain("Lunaris.Gettext.Tests");
 		Gettext.BindTextDomainCodeset("Lunaris.Gettext.Tests", "UTF-8");
 
 		var result = string.Format(Gettext.GetPluralString("I have {0} apple.", "I have {0} apples.", 1), 1);
 
-		Assert.Equal("Mi havas 1 pomon.", result);
+		Assert.Equal("J'ai 1 pomme.", result);
 	}
 
 	[Fact]
 	public void SingularTranslationConcatenated()
 	{
-		Gettext.SetLocale(LocaleCategory.Messages, "eo");
+		Gettext.SetLocale(LocaleCategory.Messages, "fr_FR");
 		Gettext.BindTextDomain("Lunaris.Gettext.Tests", $"{AppContext.BaseDirectory}locale");
 		Gettext.TextDomain("Lunaris.Gettext.Tests");
 		Gettext.BindTextDomainCodeset("Lunaris.Gettext.Tests", "UTF-8");
@@ -75,16 +75,16 @@ public class PluralForms
 				"My name is {1} and I have {0} apples.",
 				1
 			),
-			1, "Johano"
+			1, "John"
 		);
 
-		Assert.Equal("Mia nomo estas Johano kaj mi havas 1 pomon.", result);
+		Assert.Equal("Je m'appelle John et j'ai 1 pomme.", result);
 	}
 
 	[Fact]
 	public void PluralTranslated()
 	{
-		Gettext.SetLocale(LocaleCategory.Messages, "eo");
+		Gettext.SetLocale(LocaleCategory.Messages, "fr_FR");
 		Gettext.BindTextDomain("Lunaris.Gettext.Tests", $"{AppContext.BaseDirectory}locale");
 		Gettext.TextDomain("Lunaris.Gettext.Tests");
 		Gettext.BindTextDomainCodeset("Lunaris.Gettext.Tests", "UTF-8");
@@ -98,13 +98,13 @@ public class PluralForms
 			2
 		);
 
-		Assert.Equal("Mi havas 2 pomojn.", result);
+		Assert.Equal("J'ai 2 pommes.", result);
 	}
 
 	[Fact]
 	public void PluralTranslationConcatenated()
 	{
-		Gettext.SetLocale(LocaleCategory.Messages, "eo");
+		Gettext.SetLocale(LocaleCategory.Messages, "fr_FR");
 		Gettext.BindTextDomain("Lunaris.Gettext.Tests", $"{AppContext.BaseDirectory}locale");
 		Gettext.TextDomain("Lunaris.Gettext.Tests");
 		Gettext.BindTextDomainCodeset("Lunaris.Gettext.Tests", "UTF-8");
@@ -115,9 +115,9 @@ public class PluralForms
 				"My name is {1} and I have {0} apples.",
 				2
 			),
-			2, "Johano"
+			2, "John"
 		);
 
-		Assert.Equal("Mia nomo estas Johano kaj mi havas 2 pomojn.", result);
+		Assert.Equal("Je m'appelle John et j'ai 2 pommes.", result);
 	}
 }
