@@ -203,7 +203,7 @@ public static partial class Gettext
 		{
 			// for Windows
 			if (OperatingSystem.IsWindows())
-				return Marshal.PtrToStringUTF8(_getenv($"LC_{Enum.GetName(category)!.ToUpperInvariant()}"));
+				return Helpers.Environment.GetEnvironment($"LC_{Enum.GetName(category)!.ToUpperInvariant()}");
 
 			// for Linux and macOS
 			return Marshal.PtrToStringUTF8(_setlocale(category, null))!;
@@ -211,11 +211,17 @@ public static partial class Gettext
 
 		if (category == LocaleCategory.All && locale == "")
 		{
+			// TODO: implement a way to properly derive
+			//       $LC_ALL/setlocale(LC_ALL) from $LANGUAGE and $LANG
+			//       environment variables for all platforms
+			Helpers.Environment.SetEnvironment("LANGUAGE", "");
+			Helpers.Environment.SetEnvironment("LANG", "");
+
 			// for Windows
 			if (OperatingSystem.IsWindows())
 				foreach (LocaleCategory listedCategory in Enum.GetValues<LocaleCategory>())
 				{
-					_putenv_s($"LC_{Enum.GetName(listedCategory)!.ToUpperInvariant()}", "");
+					Helpers.Environment.SetEnvironment($"LC_{Enum.GetName(listedCategory)!.ToUpperInvariant()}", "");
 					return locale;
 				}
 
@@ -230,20 +236,22 @@ public static partial class Gettext
 			// use C locale if the locale is C or POSIX (Windows only supports C locale, but POSIX works the exact same as C)
 			if (locale == "C" || locale == "POSIX")
 			{
-				_putenv_s($"LC_{Enum.GetName(category)!.ToUpperInvariant()}", "C");
+				Helpers.Environment.SetEnvironment($"LC_{Enum.GetName(category)!.ToUpperInvariant()}", "C");
 				return locale;
 			}
 
 			// we cant use setlocale to validate the locale, so we use this Windows API function instead
-			if (!_IsValidLocaleName(locale))
+			if (!Helpers.Windows.Locale.IsValidLocaleName(locale))
 				throw new CultureNotFoundException($"\"{locale}\" is not a valid locale");
 
-			_putenv_s($"LC_{Enum.GetName(category)!.ToUpperInvariant()}", locale);
+			Helpers.Environment.SetEnvironment($"LC_{Enum.GetName(category)!.ToUpperInvariant()}", locale);
 			return locale;
 		}
 
 		// for Linux and macOS
-		return Marshal.PtrToStringUTF8(_setlocale(category, locale))
-			   ?? throw new CultureNotFoundException($"\"{locale}\" is not a valid locale");
+		var currentLocale = Marshal.PtrToStringUTF8(_setlocale(category, locale))
+		                    ?? throw new CultureNotFoundException($"\"{locale}\" is not a valid locale");
+		Helpers.Environment.SetEnvironment($"LC_{Enum.GetName(category)!.ToUpperInvariant()}", locale); // set the corresponding environment variable as well as a fail-safe
+		return currentLocale;
 	}
 }

@@ -34,14 +34,4 @@ public static partial class Gettext
 
 	[LibraryImport("libc", EntryPoint = "setlocale", StringMarshalling = StringMarshalling.Utf8)]
 	private static partial nint _setlocale(LocaleCategory category, string? locale);
-
-	[LibraryImport("libc", EntryPoint = "_putenv_s", StringMarshalling = StringMarshalling.Utf8)]
-	private static partial int _putenv_s(string name, string value);
-
-	[LibraryImport("libc", EntryPoint = "getenv", StringMarshalling = StringMarshalling.Utf8)]
-	private static partial nint _getenv(string varname);
-
-	[LibraryImport("kernel32.dll", EntryPoint = "IsValidLocaleName", StringMarshalling = StringMarshalling.Utf16)]
-	[return: MarshalAs(UnmanagedType.Bool)]
-	private static partial bool _IsValidLocaleName(string lpLocaleName);
 }
