@@ -193,12 +193,6 @@ public static partial class Gettext
 
 		if (category == LocaleCategory.All && locale == "")
 		{
-			// TODO: implement a way to properly derive
-			//       $LC_ALL/setlocale(LC_ALL) from $LANGUAGE and $LANG
-			//       environment variables for all platforms
-			Helpers.Environment.SetEnvironment("LANGUAGE", "");
-			Helpers.Environment.SetEnvironment("LANG", "");
-
 			// for Windows
 			if (OperatingSystem.IsWindows())
 				foreach (LocaleCategory listedCategory in Enum.GetValues<LocaleCategory>())
