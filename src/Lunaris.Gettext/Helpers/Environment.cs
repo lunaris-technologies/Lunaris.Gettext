@@ -17,11 +17,11 @@ internal static partial class Environment
 
 	internal static bool SetEnvironment(string name, string value)
 	{
-		#if WINDOWS
+#if WINDOWS
 		return Convert.ToBoolean(_putenv_s(name, value));
-		#elif MACOS || LINUX
+#elif MACOS || LINUX
 		return Convert.ToBoolean(_setenv(name, value, 1));
-		#endif
+#endif
 	}
 
 	internal static string? GetEnvironment(string name)

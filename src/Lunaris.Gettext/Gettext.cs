@@ -203,7 +203,7 @@ public static partial class Gettext
 
 			// for Linux and macOS
 			return Marshal.PtrToStringUTF8(_setlocale(LocaleCategory.All, ""))
-			       ?? throw new CultureNotFoundException($"\"{locale}\" is not a valid locale");
+				   ?? throw new CultureNotFoundException($"\"{locale}\" is not a valid locale");
 		}
 
 		// for Windows
@@ -226,7 +226,7 @@ public static partial class Gettext
 
 		// for Linux and macOS
 		var currentLocale = Marshal.PtrToStringUTF8(_setlocale(category, locale))
-		                    ?? throw new CultureNotFoundException($"\"{locale}\" is not a valid locale");
+							?? throw new CultureNotFoundException($"\"{locale}\" is not a valid locale");
 		Helpers.Environment.SetEnvironment($"LC_{Enum.GetName(category)!.ToUpperInvariant()}", locale); // set the corresponding environment variable as well as a fail-safe
 		return currentLocale;
 	}
