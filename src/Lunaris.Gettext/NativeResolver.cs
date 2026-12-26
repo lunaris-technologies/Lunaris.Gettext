@@ -28,15 +28,17 @@ internal static class NativeResolver
 				_ when OperatingSystem.IsLinux() => ["libc.so.6", "libintl.so", "libgnuintl.so"],
 				_ when OperatingSystem.IsMacOS() => [
 					// Homebrew (Apple Silicon)
+					"/opt/homebrew/lib/libintl.dylib",
 					"/opt/homebrew/Cellar/gettext/1.0/lib/libintl.dylib",
 					"/opt/homebrew/Cellar/gettext/0.26/lib/libintl.dylib",
 					"/opt/homebrew/Cellar/gettext/0.25/lib/libintl.dylib",
-					
+
 					// Homebrew (Intel)
+					"/usr/local/lib/libintl.dylib",
 					"/usr/local/Cellar/gettext/1.0/lib/libintl.dylib",
 					"/usr/local/Cellar/gettext/0.26/lib/libintl.dylib",
 					"/usr/local/Cellar/gettext/0.25/lib/libintl.dylib",
-					
+
 					// MacPorts
 					"/opt/local/lib/libintl.dylib",
 
